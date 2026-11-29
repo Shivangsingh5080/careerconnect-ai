@@ -28,9 +28,11 @@ exports.uploadResume = async (req, res) => {
   try {
     // Extraction failing must not block the upload itself
     let text = "";
+    let extractError = "";
     try {
       text = await extractText(req.file.path, req.file.mimetype);
     } catch (e) {
+      extractError = e.message;
       console.error("Resume text extraction failed:", e.message);
     }
 
@@ -54,9 +56,9 @@ exports.uploadResume = async (req, res) => {
       resume: resumeInfo(profile.resume),
       textExtracted: text.length > 0,
       warning:
-        text.length === 0
-          ? "We could not read any text from this file. If it is a scanned image, upload a text-based PDF or DOCX so the AI analyzer can read it."
-          : undefined,
+      text.length === 0
+        ? `We could not read any text from this file. If it is a scanned image, upload a text-based PDF or DOCX so the AI analyzer can read it.${extractError ? ` (Reader error: ${extractError})` : ""}`
+        : undefined,
       profileCompletion: profile.profileCompletion,
     });
   } catch (err) {

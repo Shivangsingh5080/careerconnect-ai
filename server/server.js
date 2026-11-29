@@ -48,6 +48,7 @@ app.use("/api/student/resume", require("./routes/resumeRoutes"));
 app.use("/api/student/applications", require("./routes/applicationRoutes"));
 app.use("/api/student/saved", require("./routes/savedRoutes"));
 app.use("/api/student", require("./routes/studentRoutes"));
+app.use("/api/recruiter", require("./routes/recruiterRoutes"));
 app.use("/api/jobs", require("./routes/jobRoutes"));
 app.use("/api/ai", require("./routes/aiRoutes"));
 
