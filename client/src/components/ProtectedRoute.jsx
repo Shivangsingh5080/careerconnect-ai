@@ -1,34 +1,33 @@
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../context/auth-context";
 
-// Dashboard pages: only for signed-in students
-export function ProtectedRoute() {
-  const { user, loading, logout } = useAuth();
+// Where each kind of account lands after signing in
+export const homeFor = (role) => (role === "admin" ? "/admin" : role === "recruiter" ? "/recruiter" : "/dashboard");
+
+// Pages for one kind of account. Someone with another role is sent to their own home page.
+export function ProtectedRoute({ role = "student" }) {
+  const { user, loading } = useAuth();
 
   if (loading) return <div className="center-screen">Loading your account…</div>;
   if (!user) return <Navigate to="/login" replace />;
 
-  if (user.role !== "student") {
-    return (
-      <div className="center-screen">
-        <div className="notice">
-          <h1>This area is for students</h1>
-          <p>Your account is set up as {user.role}. The {user.role} dashboard is not available yet.</p>
-          <button className="btn btn-quiet" onClick={logout}>
-            Sign out
-          </button>
-        </div>
-      </div>
-    );
-  }
+  if (user.role !== role) return <Navigate to={homeFor(user.role)} replace />;
   return <Outlet />;
 }
 
-// Login and register pages: signed-in users go straight to the dashboard
+// Login and register pages: signed-in users go straight to their own dashboard
 export function GuestRoute() {
   const { user, loading } = useAuth();
 
   if (loading) return <div className="center-screen">Loading your account…</div>;
-  if (user) return <Navigate to="/dashboard" replace />;
+  if (user) return <Navigate to={homeFor(user.role)} replace />;
   return <Outlet />;
+}
+
+// For "/" and unknown addresses: signed-in users go home, everyone else to the login page
+export function HomeRedirect() {
+  const { user, loading } = useAuth();
+
+  if (loading) return <div className="center-screen">Loading your account…</div>;
+  return <Navigate to={user ? homeFor(user.role) : "/login"} replace />;
 }

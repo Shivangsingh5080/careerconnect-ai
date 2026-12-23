@@ -4,7 +4,7 @@ import Brand from "./Brand";
 import Icon from "./Icon";
 import { useAuth } from "../context/auth-context";
 
-const NAV = [
+export const STUDENT_NAV = [
   { to: "/dashboard", label: "Overview", icon: "overview", end: true },
   { to: "/dashboard/profile", label: "My Profile", icon: "profile" },
   { to: "/dashboard/jobs", label: "Find Jobs", icon: "search" },
@@ -15,7 +15,7 @@ const NAV = [
   { to: "/dashboard/settings", label: "Settings", icon: "settings" },
 ];
 
-export default function DashboardLayout() {
+export default function DashboardLayout({ nav = STUDENT_NAV }) {
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
 
@@ -39,7 +39,7 @@ export default function DashboardLayout() {
         <Brand />
 
         <nav className="nav" aria-label="Main">
-          {NAV.map((item) => (
+        {nav.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.end} onClick={() => setOpen(false)}>
               <Icon name={item.icon} />
               {item.label}

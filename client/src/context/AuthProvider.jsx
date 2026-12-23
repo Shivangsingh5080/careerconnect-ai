@@ -32,11 +32,12 @@ export default function AuthProvider({ children }) {
     setUser(data.user);
   };
 
-  const register = async (name, email, password) => {
-    const data = await api.post("/auth/register", { name, email, password });
-    setToken(data.token);
-    setUser(data.user);
-  };
+    // extra is { role, companyName } when a recruiter signs up
+    const register = async (name, email, password, extra = {}) => {
+      const data = await api.post("/auth/register", { name, email, password, ...extra });
+      setToken(data.token);
+      setUser(data.user);
+    };
     // Merge changes into the signed-in user, e.g. after the name is edited on My Profile
     const updateUser = (changes) => setUser((u) => (u ? { ...u, ...changes } : u));
   const logout = () => {

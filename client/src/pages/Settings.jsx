@@ -12,6 +12,10 @@ const EMPTY = { currentPassword: "", newPassword: "", confirmPassword: "" };
 
 export default function Settings() {
   const { user, logout } = useAuth();
+  const recruiter = user.role === "recruiter";
+  const admin = user.role === "admin";
+  const base = admin ? "/admin" : recruiter ? "/recruiter" : "/student";
+  const minLength = admin ? 8 : 6; // each role has its own account endpoints
   const [form, setForm] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
   const [flash, setFlash] = useFlash();
@@ -32,7 +36,7 @@ export default function Settings() {
     setBusy(true);
     setFlash("error", "");
     try {
-      await api.put("/student/account/password", {
+     await api.put(`${base}/account/password`, {
         currentPassword: form.currentPassword,
         newPassword: form.newPassword,
       });
@@ -48,7 +52,7 @@ export default function Settings() {
   const deactivate = async () => {
     setDeactivateError("");
     try {
-      await api.del("/student/account");
+      await api.del(`${base}/account`);
       logout();
     } catch (err) {
       setDeactivateError(err.message);
@@ -68,7 +72,7 @@ export default function Settings() {
             <dd>{user.email}</dd>
           </dl>
           <p className="hint account-hint">
-            To change your name, go to <Link to="/dashboard/profile">My Profile</Link>.
+            {admin ? "Admin accounts are managed from the server, so they cannot be deactivated here." : recruiter ? <>To change your company details, go to <Link to="/recruiter/company">Company</Link>.</> : <>To change your name, go to <Link to="/dashboard/profile">My Profile</Link>.</>}
           </p>
         </Section>
 
@@ -87,7 +91,7 @@ export default function Settings() {
               value={form.newPassword}
               onChange={onChange}
               autoComplete="new-password"
-              minLength={6}
+              minLength={minLength}
             />
             <PasswordField
               id="confirmPassword"
@@ -108,14 +112,15 @@ export default function Settings() {
 
         <Section id="session" title="Sign out">
           <div className="settings-row">
-            <p className="muted">Sign out of CareerConnect AI on this device.</p>
+            <p className="muted">{recruiter && "All of your jobs will be closed. "}Your account will be switched off and you will be signed
+            out. You will not be able to sign in again until an admin turns it back on.</p>
             <button className="btn btn-quiet" onClick={logout}>
               Sign out
             </button>
           </div>
         </Section>
 
-        <Section id="deactivate" title="Deactivate account" danger>
+        {!admin && ( <Section id="deactivate" title="Deactivate account" danger>
           <div className="settings-row">
             <p className="muted">
               Your account will be switched off and you will be signed out. You will not be able to sign in again until
@@ -144,6 +149,7 @@ export default function Settings() {
             </div>
           )}
         </Section>
+        )}
       </div>
     </>
   );

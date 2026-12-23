@@ -62,6 +62,20 @@ const PATHS = {
     download: <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />,
     upload: <path d="M12 16V5M7 9l5-5 5 5M5 20h14" />,
     menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+    company: (
+      <>
+        <path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16" />
+        <path d="M15 10h3a2 2 0 0 1 2 2v9M2 21h20" />
+        <path d="M8 7h3M8 11h3M8 15h3" />
+      </>
+    ),
+    users: (
+      <>
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2.5 20v-1a5.5 5.5 0 0 1 5.5-5.5h2a5.5 5.5 0 0 1 5.5 5.5v1" />
+        <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14a5 5 0 0 1 3 4.5V20" />
+      </>
+    ),
   };
   
   export default function Icon({ name, size = 18 }) {

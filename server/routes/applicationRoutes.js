@@ -11,9 +11,7 @@ router.get("/", c.listMyApplications);
 router.get("/:id", c.getApplication);
 router.delete("/:id", c.withdrawApplication);
 
-// Temporary test route. Recruiters will change statuses in the recruiter section.
-if (process.env.NODE_ENV !== "production") {
-  router.put("/:id/dev-status", c.devUpdateStatus);
-}
+
+
 
 module.exports = router;

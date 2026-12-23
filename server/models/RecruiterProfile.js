@@ -12,6 +12,7 @@ const recruiterProfileSchema = new mongoose.Schema(
     size: { type: String, enum: COMPANY_SIZES },
     about: { type: String, trim: true, maxlength: 1500 },
     phone: { type: String, trim: true },
+    verified: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

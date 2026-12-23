@@ -110,28 +110,3 @@ exports.withdrawApplication = async (req, res) => {
     res.status(500).json({ message: "Could not withdraw application", error: err.message });
   }
 };
-
-// PUT /api/student/applications/:id/dev-status   body: { status, note? }
-// TEMPORARY, for testing the tracker before recruiters exist. Disabled when NODE_ENV=production.
-exports.devUpdateStatus = async (req, res) => {
-  try {
-    const { status, note } = req.body;
-    if (!Application.STATUSES.includes(status)) {
-      return res.status(400).json({ message: `Status must be one of: ${Application.STATUSES.join(", ")}` });
-    }
-    if (!mongoose.isValidObjectId(req.params.id)) {
-      return res.status(400).json({ message: "Invalid application id" });
-    }
-
-    const application = await Application.findOne({ _id: req.params.id, student: req.user._id });
-    if (!application) return res.status(404).json({ message: "Application not found" });
-
-    application.status = status;
-    application.statusHistory.push({ status, note });
-    await application.save();
-
-    res.json({ message: "Status updated (test route)", application });
-  } catch (err) {
-    res.status(500).json({ message: "Could not update status", error: err.message });
-  }
-};
